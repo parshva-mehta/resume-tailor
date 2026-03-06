@@ -19,6 +19,7 @@ export default function App() {
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [jobData, setJobData] = useState<JobData | null>(null);
   const [result, setResult] = useState('');
+  const [styleBlocks, setStyleBlocks] = useState<object[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -49,6 +50,7 @@ export default function App() {
 
       const data = await tailorResume(form);
       setResult(data.tailored_resume);
+      setStyleBlocks(data.style_blocks ?? []);
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
@@ -62,7 +64,7 @@ export default function App() {
   async function handleExportPdf() {
     if (!result) return;
     try {
-      const blob = await exportPdf(result);
+      const blob = await exportPdf(result, styleBlocks);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
