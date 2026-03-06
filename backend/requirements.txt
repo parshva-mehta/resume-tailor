@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pymupdf
+httpx
+beautifulsoup4
+ollama
+anthropic
+openai
+reportlab
+python-dotenv
